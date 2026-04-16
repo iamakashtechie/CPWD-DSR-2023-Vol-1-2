@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSR Viewer (CSV Powered)</title>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0d1117;
+  color: white;
+  margin: 0;
+}
+
+.header {
+  padding: 15px;
+  background: #161b22;
+  font-size: 20px;
+}
+
+.controls {
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+input, select {
+  padding: 8px;
+  background: #21262d;
+  border: 1px solid #30363d;
+  color: white;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #30363d;
+}
+
+th {
+  background: #21262d;
+}
+
+tr:hover {
+  background: rgba(255,255,255,0.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">📊 DSR CSV Viewer</div>
+
+<div class="controls">
+  <input type="text" id="searchInput" placeholder="Search..." oninput="applyFilters()">
+  <select id="chapterFilter" onchange="applyFilters()">
+    <option value="">All Chapters</option>
+  </select>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Code</th>
+      <th>Description</th>
+      <th>Unit</th>
+      <th>Rate</th>
+      <th>Chapter</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+// GLOBAL STATE
+let DSR_DATA = [];
+let filtered = [];
+
+// LOAD CSV USING PAPAPARSE
+function loadCSV() {
+  Papa.parse('dsr_vol1_parsed.csv', {
+    download: true,
+    header: true,
+    skipEmptyLines: true,
+    complete: function(results) {
+
+      DSR_DATA = results.data.map(row => ({
+        vol: row.vol || '1',
+        ch: row.ch || row.chapter,
+        code: row.code,
+        desc: row.description || row.desc,
+        unit: row.unit,
+        rate: parseFloat(row.rate) || 0,
+        uor: row.uor || ''
+      }));
+
+      populateChapters();
+      applyFilters();
+    }
+  });
+}
+
+// POPULATE CHAPTER FILTER
+function populateChapters() {
+  const sel = document.getElementById('chapterFilter');
+  const chapters = [...new Set(DSR_DATA.map(d => d.ch))];
+
+  chapters.forEach(ch => {
+    if (!ch) return;
+    const opt = document.createElement('option');
+    opt.value = ch;
+    opt.textContent = ch;
+    sel.appendChild(opt);
+  });
+}
+
+// FILTER + SEARCH
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const ch = document.getElementById('chapterFilter').value;
+
+  filtered = DSR_DATA.filter(item => {
+    const qMatch =
+      !q ||
+      item.code?.toLowerCase().includes(q) ||
+      item.desc?.toLowerCase().includes(q);
+
+    const chMatch = !ch || item.ch === ch;
+
+    return qMatch && chMatch;
+  });
+
+  renderTable();
+}
+
+// RENDER TABLE
+function renderTable() {
+  const tbody = document.getElementById('tableBody');
+
+  tbody.innerHTML = filtered.map((item, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td>${item.code}</td>
+      <td>${item.desc}</td>
+      <td>${item.unit}</td>
+      <td>₹ ${item.rate.toFixed(2)}</td>
+      <td>${item.ch}</td>
+    </tr>
+  `).join('');
+}
+
+// INIT
+loadCSV();
+</script>
+
+</body>
+</html>
