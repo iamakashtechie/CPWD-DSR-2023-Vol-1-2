@@ -1,60 +1,9 @@
 {
-  "generated_at_utc": "2026-04-18T09:12:24.735840+00:00",
-  "total_records": 2669,
-  "unique_item_codes": 2305,
-  "duplicate_item_code_count": 360,
-  "duplicate_item_codes_sample": [
-    "0.075",
-    "1000",
-    "1200",
-    "13.1",
-    "13.1.1",
-    "13.1.2",
-    "13.10",
-    "13.11",
-    "13.12",
-    "13.13",
-    "13.14",
-    "13.15",
-    "13.16",
-    "13.16.1",
-    "13.17",
-    "13.18",
-    "13.19",
-    "13.2",
-    "13.2.1",
-    "13.2.2",
-    "13.20",
-    "13.28",
-    "13.29",
-    "13.3",
-    "13.3.1",
-    "13.3.2",
-    "13.30",
-    "13.31",
-    "13.31.1",
-    "13.31.2",
-    "13.32",
-    "13.32.1",
-    "13.33",
-    "13.33.1",
-    "13.33.2",
-    "13.34",
-    "13.35",
-    "13.4",
-    "13.4.1",
-    "13.4.2",
-    "13.5",
-    "13.5.1",
-    "13.5.2",
-    "13.6",
-    "13.6.1",
-    "13.6.2",
-    "13.7",
-    "13.7.1",
-    "13.7.2",
-    "13.72"
-  ],
+  "generated_at_utc": "2026-04-18T13:28:24.061526+00:00",
+  "total_records": 2299,
+  "unique_item_codes": 2299,
+  "duplicate_item_code_count": 0,
+  "duplicate_item_codes_sample": [],
   "missing": {
     "item_code": {
       "count": 0,
@@ -65,33 +14,851 @@
       "percent": 0.0
     },
     "unit": {
-      "count": 355,
-      "percent": 13.3
+      "count": 284,
+      "percent": 12.35
     },
     "rate_rs": {
-      "count": 534,
-      "percent": 20.01
+      "count": 417,
+      "percent": 18.14
     }
   },
   "invalid_unit_count": 0,
-  "non_positive_rate_count": 0,
+  "non_positive_rate_count": 14,
   "chapter_counts": {
     "Aluminium Work": 51,
-    "Cement Consumption Statement": 257,
+    "Cement Consumption Statement": 254,
     "Conservation of Heritage Buildings": 8,
-    "Dismantling and Demolishing": 109,
-    "Drainage": 239,
-    "Finishing": 274,
+    "Dismantling and Demolishing": 105,
+    "Drainage": 149,
+    "Finishing": 219,
     "General": 3,
-    "New Technologies and Materials": 256,
-    "Pile Work": 75,
-    "Rain Water Harvesting & Tubewells": 43,
-    "Repairs to Building": 128,
-    "Road Work": 252,
-    "Sanitary Installations": 244,
+    "New Technologies and Materials": 216,
+    "Pile Work": 43,
+    "Rain Water Harvesting & Tubewells": 42,
+    "Repairs to Building": 117,
+    "Road Work": 185,
+    "Sanitary Installations": 212,
     "Structural Glazing Aluminium Composite Panel": 7,
-    "Water Proofing": 61,
-    "Water Supply": 662
+    "Water Proofing": 42,
+    "Water Supply": 646
   },
-  "volume": "Vol 2"
+  "source": {
+    "input_pdf": "Schedule_of_Rates_Vol_2_Civil.pdf",
+    "total_pdf_pages": 226,
+    "ocr_pages_processed": 226,
+    "ocr_lines_extracted": 8512,
+    "ocr_words_kept": 78968,
+    "dpi": 350,
+    "conf_threshold": 35.0,
+    "y_tolerance": 12,
+    "lang": "eng",
+    "tesseract_config": "--oem 1 --psm 6"
+  },
+  "volume": "Vol 2",
+  "deduplication": {
+    "duplicate_groups": 359,
+    "records_removed": 363,
+    "sample": [
+      {
+        "volume": "Vol 2",
+        "item_code": "6.1",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": false,
+        "kept_description_len": 134
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "6.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": false,
+        "kept_description_len": 1651
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.1",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 29
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.1.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.1.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.2",
+        "duplicates_found": 3,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 126
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.2.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.2.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.3",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 29
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.3.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.3.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.4",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 29
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.4.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 30
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.4.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 30
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.5",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 71
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.5.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 30
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.5.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 30
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.6",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 29
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.6.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 30
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.6.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 30
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.7",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 74
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.7.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.7.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.8",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 117
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.8.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.8.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.9",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": false,
+        "kept_description_len": 90
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.9.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 20
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.9.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 20
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.10",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 143
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.11",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 185
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.12",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 204
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.13",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 51
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.14",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 98
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.15",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 71
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.16",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.16.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.17",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 185
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.18",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 20
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.19",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 387
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.20",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 401
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.28",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 123
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.29",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 81
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.30",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 201
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.31",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": false,
+        "kept_description_len": 89
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.31.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 43
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.31.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 23
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.32",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": false,
+        "kept_description_len": 76
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.32.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 42
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.33",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": false,
+        "kept_description_len": 72
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.33.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 21
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.33.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 126
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.34",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 98
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.35",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 56
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "13.72",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 677
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "14.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 318
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "14.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 531
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "14.2.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 14
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "14.2.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 16
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "14.2.3",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 27
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "14.12",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 302
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "14.13",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 523
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "14.14",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 59
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "14.15",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 70
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "14.16",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 68
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "14.18",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 160
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.23",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 373
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.24",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 374
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.24.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 41
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.25",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 285
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.26",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 462
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.27",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 283
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.28",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 145
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.28.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 86
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.29",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 149
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.29.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 86
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.30",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": false,
+        "kept_description_len": 270
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.30.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 32
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.30.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 44
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.31",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 161
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.32",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 94
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.33",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 96
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.34",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 297
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.35",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 287
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.36",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 573
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.36.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 209
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.36.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 218
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.37",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 623
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.37.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 11
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.37.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 18
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.38",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 107
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.39",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 146
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.40",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 310
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.41",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 409
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.42",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 220
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.43",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 131
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.46.1",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 194
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.49",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 524
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.52",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 393
+      },
+      {
+        "volume": "Vol 2",
+        "item_code": "16.54",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": false,
+        "kept_description_len": 498
+      }
+    ]
+  }
 }

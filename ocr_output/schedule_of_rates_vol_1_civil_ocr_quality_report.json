@@ -1,60 +1,9 @@
 {
-  "generated_at_utc": "2026-04-18T09:12:24.704106+00:00",
-  "total_records": 3771,
-  "unique_item_codes": 3679,
-  "duplicate_item_code_count": 86,
-  "duplicate_item_codes_sample": [
-    "0.50",
-    "1.2",
-    "1050",
-    "1144",
-    "12.5",
-    "12.50",
-    "2200",
-    "2201",
-    "2202",
-    "2203",
-    "2204",
-    "2205",
-    "2206",
-    "2207",
-    "2208",
-    "2209",
-    "2211",
-    "2215",
-    "2216",
-    "2224",
-    "2225",
-    "2226",
-    "2228",
-    "2229",
-    "2241",
-    "2242",
-    "2260",
-    "2261",
-    "2262",
-    "2264",
-    "2265",
-    "2266",
-    "2267",
-    "2268",
-    "2271",
-    "2272",
-    "2273",
-    "2275",
-    "2281",
-    "2287",
-    "2290",
-    "2299",
-    "2302",
-    "2303",
-    "2308",
-    "2309",
-    "2311",
-    "2314",
-    "2317",
-    "2319"
-  ],
+  "generated_at_utc": "2026-04-18T12:39:22.992787+00:00",
+  "total_records": 3672,
+  "unique_item_codes": 3672,
+  "duplicate_item_code_count": 0,
+  "duplicate_item_codes_sample": [],
   "missing": {
     "item_code": {
       "count": 0,
@@ -65,32 +14,762 @@
       "percent": 0.0
     },
     "unit": {
-      "count": 176,
-      "percent": 4.67
+      "count": 158,
+      "percent": 4.3
     },
     "rate_rs": {
-      "count": 325,
-      "percent": 8.62
+      "count": 245,
+      "percent": 6.67
     }
   },
   "invalid_unit_count": 0,
   "non_positive_rate_count": 0,
   "chapter_counts": {
-    "Carriage of Materials": 25,
+    "Carriage of Materials": 22,
     "Cladding Work": 66,
     "Concrete Work": 43,
     "Earth Work": 95,
-    "Flooring": 141,
-    "Hire Charges of Plants & Machinery": 86,
+    "Flooring": 140,
+    "Hire Charges of Plants & Machinery": 85,
     "Labour": 39,
     "Masonry Work": 76,
-    "Materials": 2370,
-    "Mortar": 19,
+    "Materials": 2282,
+    "Mortar": 18,
     "Reinforced Cement Concrete": 111,
-    "Roofing": 174,
+    "Roofing": 172,
     "Steel Work": 64,
-    "Stone Work": 67,
-    "Wood and PVC Work": 395
+    "Stone Work": 63,
+    "Wood and PVC Work": 396
   },
-  "volume": "Vol 1"
+  "source": {
+    "input_pdf": "Schedule_of_Rates_Vol_1_Civil.pdf",
+    "total_pdf_pages": 225,
+    "ocr_pages_processed": 225,
+    "ocr_lines_extracted": 9634,
+    "ocr_words_kept": 88023,
+    "dpi": 350,
+    "conf_threshold": 35.0,
+    "y_tolerance": 12,
+    "lang": "eng",
+    "tesseract_config": "--oem 1 --psm 6"
+  },
+  "volume": "Vol 1",
+  "deduplication": {
+    "duplicate_groups": 89,
+    "records_removed": 95,
+    "sample": [
+      {
+        "volume": "Vol 1",
+        "item_code": "6.1",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": false,
+        "kept_description_len": 134
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "6.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": false,
+        "kept_description_len": 1645
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "0.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 10208
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2200",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 10
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2201",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 6
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2202",
+        "duplicates_found": 4,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 40
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2203",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 11
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2204",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 6
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2205",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 5
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2206",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 44
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2207",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 11
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2208",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 4
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2209",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 6
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2211",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 11
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2215",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2216",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 53
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2224",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 20
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2225",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 20
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2226",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 20
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2228",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 20
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2229",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 20
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2241",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 22
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2242",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 62
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2260",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 15
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2261",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 4
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2262",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 18
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2264",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 19
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2265",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 6
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2266",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 6
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2267",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 10
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2268",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 28
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2271",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 27
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2272",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 37
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2273",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 25
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2275",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 23
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2281",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 23
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2287",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 23
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2290",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 23
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2299",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 29
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2302",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 25
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2303",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 51
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2308",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 16
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2309",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 18
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2311",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 9
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2314",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 11
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2317",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 18
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2319",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 32
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2320",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 32
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2321",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 32
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2322",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 32
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2323",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 32
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2324",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 32
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2325",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 32
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2326",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 32
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2327",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 32
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2328",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 32
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2329",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 31
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2330",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 16
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2331",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 23
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2332",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 24
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2333",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 24
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2334",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 24
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2335",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 11
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2336",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 46
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2341",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 8
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2342",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 15
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2343",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 19
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2344",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2345",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2346",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2347",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2348",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2349",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2350",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2351",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2352",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2353",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2354",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2355",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2356",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 26
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "2357",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 1860
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "12.50",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 885
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "0.50",
+        "duplicates_found": 3,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 4
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "12.5",
+        "duplicates_found": 2,
+        "kept_has_rate": false,
+        "kept_has_unit": true,
+        "kept_description_len": 166
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "1.2",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 7285
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "3.3",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 93
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "7.5",
+        "duplicates_found": 4,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 149
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "1050",
+        "duplicates_found": 3,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 3
+      },
+      {
+        "volume": "Vol 1",
+        "item_code": "1144",
+        "duplicates_found": 2,
+        "kept_has_rate": true,
+        "kept_has_unit": true,
+        "kept_description_len": 24
+      }
+    ]
+  }
 }

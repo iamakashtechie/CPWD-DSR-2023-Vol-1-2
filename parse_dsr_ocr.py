@@ -29,19 +29,40 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-try:
-    import pytesseract
-    from pytesseract import Output
-except Exception:
-    print("ERROR: pytesseract is not installed. Run: pip install pytesseract")
-    sys.exit(1)
+# OCR dependencies are lazy-loaded — text-file input works without them.
+_HAS_OCR_DEPS = False
+pytesseract = None
+Output = None
+convert_from_path = None
+pdfinfo_from_path = None
+PDFInfoNotInstalledError = Exception  # fallback type for except clauses
+TesseractNotFoundError = Exception
 
 try:
-    from pdf2image import convert_from_path, pdfinfo_from_path
-    from pdf2image.exceptions import PDFInfoNotInstalledError
-except Exception:
-    print("ERROR: pdf2image is not installed. Run: pip install pdf2image")
-    sys.exit(1)
+    import pytesseract as _pytesseract
+    pytesseract = _pytesseract
+    from pytesseract import Output as _Output
+    from pytesseract import TesseractNotFoundError as _TesseractNotFoundError
+    Output = _Output
+    from pdf2image import convert_from_path as _convert, pdfinfo_from_path as _pdfinfo
+    from pdf2image.exceptions import PDFInfoNotInstalledError as _PDFErr
+    convert_from_path = _convert
+    pdfinfo_from_path = _pdfinfo
+    PDFInfoNotInstalledError = _PDFErr
+    TesseractNotFoundError = _TesseractNotFoundError
+    _HAS_OCR_DEPS = True
+except ImportError:
+    pass
+
+
+def _require_ocr_deps():
+    """Raise a clear error if OCR dependencies are missing."""
+    if not _HAS_OCR_DEPS:
+        print("ERROR: OCR dependencies not installed.")
+        print("  Run: pip install pytesseract pdf2image Pillow")
+        print("  You also need Tesseract and Poppler installed.")
+        print("  (Text-file input via --text-inputs works without these.)")
+        sys.exit(1)
 
 
 DEFAULT_INPUTS = [
@@ -196,8 +217,12 @@ UNIT_TOKENS = [
     "each",
     "nos",
     "10 nos",
+    "10 nos.",
     "100 nos",
     "100 nos.",
+    "1000 nos",
+    "1000 nos.",
+    "1000nos",
     "lump",
     "litre",
     "quintal",
@@ -211,17 +236,25 @@ UNIT_TOKENS = [
     "mm",
     "tonne",
     "tonne km",
+    "tonne/km",
     "qtl",
     "km",
+    "km/cum",
     "100 metre",
     "100 meter",
-    "1000 nos",
-    "1000 nos.",
-    "1000nos",
     "100 m",
-    "km/cum",
-    "tonne/km",
+    "100 sqm",
     "no",
+    "score",
+    "10 cudm",
+    "cudm",
+    "cm per metre",
+    "per bag of 50kg cement",
+    "per bag of 50kg of cement",
+    "sqm of door area",
+    "per letter per cm height",
+    "per letter percm height",
+    "cm per\nmetre",
 ]
 
 UNIT_CANONICAL = {re.sub(r"\s+", " ", unit.strip().lower()): unit.strip().lower() for unit in UNIT_TOKENS}
@@ -239,6 +272,22 @@ UNIT_RATE_INLINE_RE = re.compile(
     re.IGNORECASE,
 )
 RATE_END_RE = re.compile(r"^(?P<desc>.*?)(?P<rate>-?[\d,]+(?:\.\d{1,2})?)\s*$")
+PURE_RATE_RE = re.compile(r"^-?[\d,]+(?:\.\d{1,2})?$")
+UNIT_FRAG_WITH_RATE_RE = re.compile(
+    r"^(?P<fragment>[a-zA-Z0-9./()%\-\s]+?)\s+(?P<rate>-?[\d,]+(?:\.\d{1,2})?)\s*$",
+    re.IGNORECASE,
+)
+
+UNIT_FRAGMENT_WORDS = {
+    token
+    for unit in UNIT_TOKENS
+    for token in re.findall(r"[a-z]+|\d+[a-z]*", unit.lower())
+}
+UNIT_FRAGMENT_WORDS.update({"per", "of", "and", "to"})
+
+TOC_HINT_RE = re.compile(r"\b(page\s*no\.?|vol\.?|sh\.?\s*no\.?|sub\s*-?\s*heads?)\b", re.IGNORECASE)
+TOC_DOT_LEADER_RE = re.compile(r"\.{2,}\s*\d+\s*$")
+TOC_ROW_RE = re.compile(r"^\s*\d{1,2}\s+[A-Za-z].*\.{2,}\s*\d+\s*$")
 
 SKIP_PATTERNS = [
     re.compile(r"^\s*$"),
@@ -248,6 +297,7 @@ SKIP_PATTERNS = [
     re.compile(r"^description\s+of\s+item", re.IGNORECASE),
     re.compile(r"^s\.?\s*no\.?\s+description", re.IGNORECASE),
     re.compile(r"^code\s+description\s+unit", re.IGNORECASE),
+    re.compile(r"^code\s+no\b", re.IGNORECASE),
     re.compile(r"^unit\s+basic\s+rate", re.IGNORECASE),
     re.compile(r"^unit\s+rate", re.IGNORECASE),
     re.compile(r"cpwd|delhi schedule|nirman bhawan", re.IGNORECASE),
@@ -258,6 +308,23 @@ SKIP_PATTERNS = [
     re.compile(r"published under the authority", re.IGNORECASE),
     re.compile(r"all rights reserved", re.IGNORECASE),
     re.compile(r"^basic rates\s*:", re.IGNORECASE),
+    re.compile(r"^basic rate\s*$", re.IGNORECASE),
+    re.compile(r"^as on or$", re.IGNORECASE),
+    re.compile(r"^just before$", re.IGNORECASE),
+    re.compile(r"^01\.04\.2023$", re.IGNORECASE),
+    re.compile(r"^sh\.?\s*no\.?\s+name", re.IGNORECASE),
+    re.compile(r"^page\s*no\.?\s*$", re.IGNORECASE),
+    re.compile(r"^vol\.?\s*\d", re.IGNORECASE),
+    re.compile(r"^sub\s*-?\s*heads?\s*$", re.IGNORECASE),
+    re.compile(r"^contents\s*$", re.IGNORECASE),
+    re.compile(r"^government\s+of\s+india", re.IGNORECASE),
+    re.compile(r"^central\s+public", re.IGNORECASE),
+    re.compile(r"^director\s+general", re.IGNORECASE),
+    re.compile(r"^disclaimer", re.IGNORECASE),
+    re.compile(r"^printed\s+", re.IGNORECASE),
+    re.compile(r"^a\s+government\s+of\s+india", re.IGNORECASE),
+    re.compile(r"^aasic\s+ra", re.IGNORECASE),
+    re.compile(r"^in less otherwise", re.IGNORECASE),
 ]
 
 
@@ -269,6 +336,31 @@ def is_noise(line: str) -> bool:
     return len(stripped) < 3
 
 
+def is_section_subheading(line: str) -> bool:
+    """Detect ALL-CAPS section sub-headings that should not be appended to items.
+
+    Examples: 'CEMENT PLASTER (IN FINE SAND)', 'INTERIOR FINISHING',
+    'POINTING ON BRICK WORK', 'ROUGH CAST PLASTER'.
+    """
+    stripped = line.strip()
+    if not stripped or len(stripped) < 8 or len(stripped) > 80:
+        return False
+    # Must not start with a digit (item codes start with digits)
+    if re.match(r"^\d", stripped):
+        return False
+    alpha_chars = [c for c in stripped if c.isalpha()]
+    if len(alpha_chars) < 5:
+        return False
+    upper_ratio = sum(1 for c in stripped if c.isupper()) / max(len(alpha_chars), 1)
+    # Most letters must be uppercase
+    if upper_ratio < 0.75:
+        return False
+    # Should not contain rate-like numbers at the end
+    if re.search(r"\d+\.\d{2}\s*$", stripped):
+        return False
+    return True
+
+
 def normalize_spaces(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
@@ -276,6 +368,52 @@ def normalize_spaces(text: str) -> str:
 def normalize_unit(unit: str) -> str:
     normalized = normalize_spaces(unit).lower()
     return UNIT_CANONICAL.get(normalized, normalized)
+
+
+def compose_unit_candidate(*parts: str) -> str:
+    candidate = normalize_spaces(" ".join(part for part in parts if part)).lower()
+    if not candidate:
+        return ""
+    return UNIT_CANONICAL.get(candidate, "")
+
+
+def looks_like_unit_fragment(text: str) -> bool:
+    normalized = normalize_spaces(text).lower()
+    if not normalized or len(normalized) > 48:
+        return False
+    if re.search(r"[:;,@]", normalized):
+        return False
+
+    tokens = normalized.split()
+    if len(tokens) > 8:
+        return False
+
+    for token in tokens:
+        bare = token.strip(".")
+        if bare in UNIT_FRAGMENT_WORDS:
+            continue
+        if re.fullmatch(r"\d+(?:\.\d+)?(?:kg|nos|m|mm|cm|sqm|cudm|km)?", bare):
+            continue
+        if re.fullmatch(r"[a-z]{1,2}", bare):
+            continue
+        return False
+
+    return True
+
+
+def is_table_of_contents_line(line: str) -> bool:
+    stripped = normalize_spaces(line)
+    if not stripped:
+        return False
+    if re.match(rf"^{CODE_PATTERN}\b", stripped):
+        return False
+    if TOC_DOT_LEADER_RE.search(stripped):
+        return True
+    if TOC_ROW_RE.match(stripped):
+        return True
+    if TOC_HINT_RE.search(stripped) and len(stripped) <= 120:
+        return True
+    return False
 
 
 def clean_rate(rate_str: str) -> float | None:
@@ -414,13 +552,21 @@ def parse_dsr_lines(lines: list[str]) -> list[dict]:
     current_code = ""
     current_desc: list[str] = []
     current_unit = ""
+    pending_unit_text = ""
     current_rate: float | None = None
     data_started = False
     seen_basic_rates = False
 
     def flush_record():
-        nonlocal current_code, current_desc, current_unit, current_rate
+        nonlocal current_code, current_desc, current_unit, pending_unit_text, current_rate
         if current_code:
+            if pending_unit_text and not current_unit:
+                stitched = compose_unit_candidate(pending_unit_text)
+                if stitched:
+                    current_unit = stitched
+                elif not looks_like_unit_fragment(pending_unit_text):
+                    current_desc.append(pending_unit_text)
+
             full_desc = normalize_spaces(" ".join(current_desc))
             if full_desc:
                 unit = current_unit or extract_unit_from_text(full_desc)
@@ -438,6 +584,7 @@ def parse_dsr_lines(lines: list[str]) -> list[dict]:
         current_code = ""
         current_desc = []
         current_unit = ""
+        pending_unit_text = ""
         current_rate = None
 
     for line in lines:
@@ -455,6 +602,17 @@ def parse_dsr_lines(lines: list[str]) -> list[dict]:
         if is_noise(line):
             if CORE_DEBUG:
                 print(f"[SKIP] {line[:100]}")
+            continue
+
+        if is_table_of_contents_line(line):
+            if CORE_DEBUG:
+                print(f"[TOC ] {line[:100]}")
+            continue
+
+        # Detect ALL-CAPS section sub-headings (B2)
+        if is_section_subheading(line):
+            if CORE_DEBUG:
+                print(f"[SUBH] {line[:100]}")
             continue
 
         if is_chapter_heading(line):
@@ -483,15 +641,61 @@ def parse_dsr_lines(lines: list[str]) -> list[dict]:
                 current_desc.append(desc)
             if unit:
                 current_unit = unit
+                pending_unit_text = ""
             if rate is not None:
                 current_rate = rate
             if CORE_DEBUG:
                 print(f"[ITEM] {current_code} unit={current_unit} rate={current_rate}")
             continue
 
+        # Continuation lines for the current item
         if current_code:
+            stripped = normalize_spaces(line)
+
+            if PURE_RATE_RE.match(stripped):
+                rate_only = clean_rate(stripped)
+                if rate_only is not None and current_rate is None:
+                    if not current_unit and pending_unit_text:
+                        stitched = compose_unit_candidate(pending_unit_text)
+                        if stitched:
+                            current_unit = stitched
+                            pending_unit_text = ""
+                    current_rate = rate_only
+                    continue
+
+            frag_with_rate = UNIT_FRAG_WITH_RATE_RE.match(stripped)
+            if frag_with_rate:
+                fragment = normalize_spaces(frag_with_rate.group("fragment")).lower()
+                rate = clean_rate(frag_with_rate.group("rate"))
+                if looks_like_unit_fragment(fragment):
+                    stitched = compose_unit_candidate(current_unit, pending_unit_text, fragment)
+                    if stitched:
+                        current_unit = stitched
+                        pending_unit_text = ""
+                    else:
+                        pending_unit_text = normalize_spaces(f"{pending_unit_text} {fragment}")
+                    if rate is not None and current_rate is None:
+                        current_rate = rate
+                    continue
+
+            if looks_like_unit_fragment(stripped):
+                stitched = compose_unit_candidate(current_unit, pending_unit_text, stripped)
+                if stitched:
+                    current_unit = stitched
+                    pending_unit_text = ""
+                else:
+                    pending_unit_text = normalize_spaces(f"{pending_unit_text} {stripped}")
+                continue
+
             desc, unit, rate = extract_desc_unit_rate(line)
             if desc:
+                if pending_unit_text:
+                    stitched = compose_unit_candidate(current_unit, pending_unit_text)
+                    if stitched:
+                        current_unit = stitched
+                    elif not looks_like_unit_fragment(pending_unit_text):
+                        current_desc.append(pending_unit_text)
+                    pending_unit_text = ""
                 current_desc.append(desc)
             if unit and not current_unit:
                 current_unit = unit
@@ -502,10 +706,119 @@ def parse_dsr_lines(lines: list[str]) -> list[dict]:
     return records
 
 
+def deduplicate_records(records: list[dict]) -> tuple[list[dict], dict]:
+    """Remove duplicate item codes within the same volume (C1).
+
+    When two records share the same (volume, item_code), keep the one with
+    more complete data (rate > no-rate, longer description wins ties).
+    """
+    from collections import defaultdict
+
+    groups: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for r in records:
+        key = (r.get("volume", ""), r.get("item_code", ""))
+        groups[key].append(r)
+
+    deduped: list[dict] = []
+    dedup_count = 0
+    duplicate_groups = 0
+    dedup_samples: list[dict] = []
+    for key, group in groups.items():
+        if len(group) == 1:
+            deduped.append(group[0])
+            continue
+
+        duplicate_groups += 1
+
+        def score(rec: dict) -> tuple:
+            has_rate = 1 if rec.get("rate_rs") not in ("", None) else 0
+            has_unit = 1 if rec.get("unit") else 0
+            desc_len = len(rec.get("description", ""))
+            return (has_rate, has_unit, desc_len)
+
+        best = max(group, key=score)
+        deduped.append(best)
+        dedup_count += len(group) - 1
+
+        if len(dedup_samples) < 100:
+            dedup_samples.append(
+                {
+                    "volume": key[0],
+                    "item_code": key[1],
+                    "duplicates_found": len(group),
+                    "kept_has_rate": best.get("rate_rs") not in ("", None),
+                    "kept_has_unit": bool(best.get("unit")),
+                    "kept_description_len": len(best.get("description", "")),
+                }
+            )
+
+    if dedup_count:
+        print(f"  Deduplicated {dedup_count} duplicate records")
+    return deduped, {
+        "duplicate_groups": duplicate_groups,
+        "records_removed": dedup_count,
+        "sample": dedup_samples,
+    }
+
+
+def rescue_rates(records: list[dict]) -> list[dict]:
+    """Post-processing pass to rescue rates embedded in description text (C3)."""
+    rescued = 0
+    for r in records:
+        if r.get("rate_rs") not in ("", None):
+            continue
+        desc = r.get("description", "")
+        if not desc:
+            continue
+        # Try to find a rate at the end of the description
+        tail = RATE_END_RE.match(desc)
+        if tail:
+            rate = clean_rate(tail.group("rate"))
+            if rate is not None:
+                r["rate_rs"] = rate
+                r["description"] = normalize_spaces(tail.group("desc"))
+                rescued += 1
+    if rescued:
+        print(f"  Rescued {rescued} rates from description text")
+    return records
+
+
+def rescue_units(records: list[dict]) -> list[dict]:
+    """Post-processing pass to rescue units from description text."""
+    rescued = 0
+    for r in records:
+        if r.get("unit"):
+            continue
+        desc = r.get("description", "")
+        if not desc:
+            continue
+        unit = extract_unit_from_text(desc)
+        if unit:
+            r["unit"] = unit
+            uor = unit if unit.startswith("per ") else f"per {unit}"
+            r["unit_of_rate"] = uor
+            rescued += 1
+    if rescued:
+        print(f"  Rescued {rescued} units from description text")
+    return records
+
+
 def build_quality_report(records: list[dict]) -> dict:
     total = len(records)
-    code_counts = Counter(r["item_code"] for r in records if r.get("item_code"))
-    duplicate_codes = sorted([code for code, count in code_counts.items() if count > 1])
+    has_volume_dimension = any(r.get("volume") for r in records)
+    if has_volume_dimension:
+        code_counts = Counter(
+            (r.get("volume", ""), r["item_code"])
+            for r in records
+            if r.get("item_code")
+        )
+        duplicate_keys = sorted([key for key, count in code_counts.items() if count > 1])
+        duplicate_codes_sample = [f"{vol}:{code}" if vol else code for vol, code in duplicate_keys[:50]]
+    else:
+        code_counts = Counter(r["item_code"] for r in records if r.get("item_code"))
+        duplicate_keys = sorted([code for code, count in code_counts.items() if count > 1])
+        duplicate_codes_sample = list(duplicate_keys[:50])
+
     chapter_counts = Counter(r.get("chapter", "General") or "General" for r in records)
 
     missing_code = sum(1 for r in records if not r.get("item_code"))
@@ -531,8 +844,8 @@ def build_quality_report(records: list[dict]) -> dict:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "total_records": total,
         "unique_item_codes": len(code_counts),
-        "duplicate_item_code_count": len(duplicate_codes),
-        "duplicate_item_codes_sample": duplicate_codes[:50],
+        "duplicate_item_code_count": len(duplicate_keys),
+        "duplicate_item_codes_sample": duplicate_codes_sample,
         "missing": {
             "item_code": {"count": missing_code, "percent": pct(missing_code)},
             "description": {"count": missing_desc, "percent": pct(missing_desc)},
@@ -821,6 +1134,7 @@ def ocr_pdf_to_lines(
     lang: str,
     tesseract_config: str,
 ) -> tuple[list[str], dict]:
+    _require_ocr_deps()
     total_pages = get_pdf_page_count(pdf_path)
     if total_pages <= 0:
         raise RuntimeError(f"Could not determine page count for {pdf_path.name}")
@@ -892,9 +1206,43 @@ def write_json(data: dict, output_path: Path):
         json.dump(data, f, ensure_ascii=True, indent=2)
 
 
+def load_text_file_lines(text_path: Path) -> tuple[list[str], dict]:
+    """Load pre-extracted text lines from a .txt file (Strategy A).
+
+    This bypasses Tesseract OCR entirely for volumes where a high-quality
+    text extraction already exists (e.g. from Scribd, Adobe Acrobat, etc.).
+    """
+    raw_text = text_path.read_text(encoding="utf-8", errors="replace")
+    raw_lines = raw_text.splitlines()
+    # Filter out form-feeds and clean up
+    clean_lines: list[str] = []
+    for line in raw_lines:
+        line = line.replace("\x0c", " ").replace("\x00", "")
+        line = normalize_spaces(line)
+        if line:
+            clean_lines.append(line)
+
+    stats = {
+        "input_file": text_path.name,
+        "source_type": "text_file",
+        "total_raw_lines": len(raw_lines),
+        "clean_lines": len(clean_lines),
+    }
+    return clean_lines, stats
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="OCR-based table extraction for DSR scanned PDFs")
-    parser.add_argument("--inputs", nargs="+", default=DEFAULT_INPUTS, help="Input PDF files")
+    parser.add_argument(
+        "--inputs",
+        nargs="*",
+        default=[],
+        help="Input files (.pdf or .txt). If omitted, defaults to both PDFs.",
+    )
+    parser.add_argument(
+        "--text-inputs", nargs="+", default=None,
+        help="Pre-extracted text files to use instead of OCR (e.g. Vol1.txt)"
+    )
     parser.add_argument("--output-dir", default="ocr_output", help="Directory for generated outputs")
     parser.add_argument("--dpi", type=int, default=350, help="Image render DPI for OCR")
     parser.add_argument("--pages", type=str, default=None, help="Page range, e.g. 1-20")
@@ -913,10 +1261,65 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def _process_single_input(
+    input_path: Path,
+    volume: str,
+    source_type: str,
+    ocr_lines: list[str],
+    source_stats: dict,
+    output_dir: Path,
+    save_ocr_text: bool,
+) -> list[dict]:
+    """Shared logic: parse lines, normalize chapters, write per-file outputs."""
+    if save_ocr_text and source_type == "ocr":
+        text_dump = output_dir / f"{input_path.stem}_ocr_lines.txt"
+        text_dump.write_text("\n".join(ocr_lines), encoding="utf-8")
+        print(f"  Saved OCR lines -> {text_dump.name}")
+
+    # The shared parser starts after a known marker and first item code.
+    prepared_lines = prepare_clean_lines(["BASIC RATES", *ocr_lines])
+    parsed = parse_dsr_lines(prepared_lines)
+
+    records_with_volume: list[dict] = []
+    for row in parsed:
+        item = dict(row)
+        item["volume"] = volume
+        item["chapter"] = canonical_chapter(
+            item_code=item.get("item_code", ""),
+            volume=volume,
+            fallback=item.get("chapter", "General"),
+        )
+        records_with_volume.append(item)
+
+    # Post-processing passes (C1, C3)
+    records_with_volume = rescue_rates(records_with_volume)
+    records_with_volume = rescue_units(records_with_volume)
+    records_with_volume, dedup_info = deduplicate_records(records_with_volume)
+
+    stem = input_path.stem.lower()
+    csv_path = output_dir / f"{stem}_ocr_parsed.csv"
+    report_path = output_dir / f"{stem}_ocr_quality_report.json"
+
+    write_records_csv(records_with_volume, csv_path)
+
+    report = build_quality_report(records_with_volume)
+    report["source"] = source_stats
+    report["volume"] = volume
+    report["deduplication"] = dedup_info
+    report["generated_at_utc"] = datetime.now(timezone.utc).isoformat()
+    write_json(report, report_path)
+
+    print(f"  Parsed records   : {len(records_with_volume)}")
+    print(f"  Output CSV       : {csv_path.name}")
+    print(f"  Quality report   : {report_path.name}")
+
+    return records_with_volume
+
+
 def main() -> int:
     args = parse_args()
 
-    if args.tesseract_cmd:
+    if args.tesseract_cmd and pytesseract is not None:
         pytesseract.pytesseract.tesseract_cmd = args.tesseract_cmd
 
     output_dir = Path(args.output_dir)
@@ -924,13 +1327,43 @@ def main() -> int:
 
     page_range = parse_page_range(args.pages)
 
+    # Build input list. Support both --inputs and --text-inputs for compatibility.
+    input_items: list[tuple[Path, str]] = []  # (path, source_type)
+    raw_inputs: list[str] = []
+    if args.text_inputs:
+        raw_inputs.extend(args.text_inputs)
+    if args.inputs:
+        raw_inputs.extend(args.inputs)
+    if not raw_inputs:
+        raw_inputs.extend(DEFAULT_INPUTS)
+
+    for raw in raw_inputs:
+        if not raw:
+            continue
+        path = Path(raw)
+        suffix = path.suffix.lower()
+        if suffix == ".txt":
+            input_items.append((path, "text"))
+        elif suffix == ".pdf":
+            input_items.append((path, "ocr"))
+        else:
+            print(f"ERROR: Unsupported input extension for {path}. Use .pdf or .txt.")
+            return 1
+
+    if not input_items:
+        print("ERROR: No inputs specified. Use --text-inputs and/or --inputs.")
+        return 1
+
     print("\n" + "=" * 72)
-    print("  DSR OCR Extractor")
+    print("  DSR Extractor")
     print("=" * 72)
     print(f"  Output directory : {output_dir}")
-    print(f"  Inputs           : {', '.join(args.inputs)}")
-    print(f"  DPI              : {args.dpi}")
-    print(f"  OCR conf >=      : {args.conf_threshold}")
+    for (p, st) in input_items:
+        label = "TEXT" if st == "text" else "OCR"
+        print(f"  Input [{label}]     : {p.name}")
+    if any(st == "ocr" for _, st in input_items):
+        print(f"  DPI              : {args.dpi}")
+        print(f"  OCR conf >=      : {args.conf_threshold}")
     if page_range:
         print(f"  Pages            : {page_range[0]}-{page_range[1]}")
     if args.max_pages:
@@ -938,84 +1371,63 @@ def main() -> int:
 
     all_records: list[dict] = []
 
-    for input_item in args.inputs:
-        pdf_path = Path(input_item)
-        if not pdf_path.exists():
-            print(f"\nERROR: Input not found: {pdf_path}")
+    for input_path, source_type in input_items:
+        if not input_path.exists():
+            print(f"\nERROR: Input not found: {input_path}")
             return 1
 
-        volume = detect_volume_label(pdf_path)
+        volume = detect_volume_label(input_path)
         print("\n" + "-" * 72)
-        print(f"Processing {pdf_path.name} ({volume})")
+        print(f"Processing {input_path.name} ({volume}) [{source_type.upper()}]")
         print("-" * 72)
 
-        try:
-            ocr_lines, ocr_stats = ocr_pdf_to_lines(
-                pdf_path=pdf_path,
-                dpi=args.dpi,
-                page_range=page_range,
-                max_pages=args.max_pages,
-                conf_threshold=args.conf_threshold,
-                y_tolerance=args.y_tolerance,
-                lang=args.lang,
-                tesseract_config=args.tesseract_config,
-            )
-        except PDFInfoNotInstalledError:
-            print("\nERROR: Poppler is not installed or not in PATH.")
-            print("Install Poppler for Windows and ensure pdftoppm is available in PATH.")
-            return 1
-        except pytesseract.TesseractNotFoundError:
-            print("\nERROR: Tesseract OCR binary not found.")
-            print("Install Tesseract and add it to PATH, or pass --tesseract-cmd.")
-            return 1
+        if source_type == "text":
+            lines, stats = load_text_file_lines(input_path)
+            print(f"  Loaded {stats['clean_lines']} clean lines from text file")
+        else:
+            try:
+                lines, stats = ocr_pdf_to_lines(
+                    pdf_path=input_path,
+                    dpi=args.dpi,
+                    page_range=page_range,
+                    max_pages=args.max_pages,
+                    conf_threshold=args.conf_threshold,
+                    y_tolerance=args.y_tolerance,
+                    lang=args.lang,
+                    tesseract_config=args.tesseract_config,
+                )
+            except PDFInfoNotInstalledError:
+                print("\nERROR: Poppler is not installed or not in PATH.")
+                print("Install Poppler for Windows and ensure pdftoppm is available in PATH.")
+                return 1
+            except TesseractNotFoundError:
+                print("\nERROR: Tesseract OCR binary not found.")
+                print("Install Tesseract and add it to PATH, or pass --tesseract-cmd.")
+                return 1
 
-        if args.save_ocr_text:
-            text_dump = output_dir / f"{pdf_path.stem}_ocr_lines.txt"
-            text_dump.write_text("\n".join(ocr_lines), encoding="utf-8")
-            print(f"  Saved OCR lines -> {text_dump.name}")
-
-        # The shared parser starts after a known marker and first item code.
-        # Prepending this marker keeps Vol 1 behavior and unlocks Vol 2 parsing.
-        prepared_lines = prepare_clean_lines(["BASIC RATES", *ocr_lines])
-        parsed = parse_dsr_lines(prepared_lines)
-
-        records_with_volume: list[dict] = []
-        for row in parsed:
-            item = dict(row)
-            item["volume"] = volume
-            item["chapter"] = canonical_chapter(
-                item_code=item.get("item_code", ""),
-                volume=volume,
-                fallback=item.get("chapter", "General"),
-            )
-            records_with_volume.append(item)
-
-        all_records.extend(records_with_volume)
-
-        stem = pdf_path.stem.lower()
-        csv_path = output_dir / f"{stem}_ocr_parsed.csv"
-        report_path = output_dir / f"{stem}_ocr_quality_report.json"
-
-        write_records_csv(records_with_volume, csv_path)
-
-        report = build_quality_report(records_with_volume)
-        report["ocr"] = ocr_stats
-        report["volume"] = volume
-        report["generated_at_utc"] = datetime.now(timezone.utc).isoformat()
-        write_json(report, report_path)
-
-        print(f"  Parsed records   : {len(records_with_volume)}")
-        print(f"  Output CSV       : {csv_path.name}")
-        print(f"  Quality report   : {report_path.name}")
+        records = _process_single_input(
+            input_path=input_path,
+            volume=volume,
+            source_type=source_type,
+            ocr_lines=lines,
+            source_stats=stats,
+            output_dir=output_dir,
+            save_ocr_text=args.save_ocr_text,
+        )
+        all_records.extend(records)
 
     if all_records:
+        # Final combined post-processing
+        all_records, combined_dedup_info = deduplicate_records(all_records)
+
         combined_csv = output_dir / "dsr_combined_ocr_parsed.csv"
         combined_report = output_dir / "dsr_combined_ocr_quality_report.json"
 
         write_records_csv(all_records, combined_csv)
         report = build_quality_report(all_records)
         report["generated_at_utc"] = datetime.now(timezone.utc).isoformat()
-        report["source_pdfs"] = args.inputs
+        report["source_inputs"] = [str(p) for p, _ in input_items]
+        report["deduplication"] = combined_dedup_info
         write_json(report, combined_report)
 
         print("\n" + "=" * 72)
