@@ -3,163 +3,695 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DSR Viewer (CSV Powered)</title>
-
-<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-
+<title>CPWD DSR 2023 — Schedule of Rates</title>
 <style>
-body {
-  font-family: Arial;
-  background: #0d1117;
-  color: white;
-  margin: 0;
-}
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
 
-.header {
-  padding: 15px;
-  background: #161b22;
-  font-size: 20px;
-}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-.controls {
-  padding: 10px;
-  display: flex;
-  gap: 10px;
-}
+  :root {
+    --bg: #0f1117;
+    --surface: #171b26;
+    --surface2: #1e2334;
+    --border: #2a3048;
+    --accent: #f0b429;
+    --accent2: #3d8ef8;
+    --text: #e8eaf0;
+    --text-dim: #8892a4;
+    --text-faint: #4a5568;
+    --green: #48bb78;
+    --red: #fc8181;
+    --row-hover: #1a2035;
+    --badge-bg: #252d42;
+  }
 
-input, select {
-  padding: 8px;
-  background: #21262d;
-  border: 1px solid #30363d;
-  color: white;
-}
+  :root[data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --border: #e2e8f0;
+    --accent: #b45309;
+    --accent2: #2563eb;
+    --text: #0f172a;
+    --text-dim: #475569;
+    --text-faint: #94a3b8;
+    --green: #16a34a;
+    --red: #dc2626;
+    --row-hover: #e2e8f0;
+    --badge-bg: #f1f5f9;
+  }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
+  html { scroll-behavior: smooth; }
 
-th, td {
-  padding: 10px;
-  border-bottom: 1px solid #30363d;
-}
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
 
-th {
-  background: #21262d;
-}
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
 
-tr:hover {
-  background: rgba(255,255,255,0.05);
-}
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-badge {
+    background: var(--accent);
+    color: #0f1117;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    padding: 4px 9px;
+    border-radius: 4px;
+  }
+
+  .header-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stat-chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    background: var(--badge-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+
+  .stat-chip span { color: var(--accent); font-weight: 600; }
+
+  /* ── CONTROLS ── */
+  .controls {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+    max-width: 420px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-faint);
+    pointer-events: none;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    padding: 8px 12px 8px 36px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--text-faint); }
+
+  select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    padding: 8px 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238892a4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+  }
+
+  select:focus { border-color: var(--accent2); }
+
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 6px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn-reset:hover { border-color: var(--text-dim); color: var(--text); }
+
+  /* ── RESULT INFO ── */
+  .result-bar {
+    padding: 10px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .result-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .result-count em { color: var(--accent); font-style: normal; font-weight: 600; }
+
+  .pagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .page-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    transition: all 0.1s;
+  }
+  .page-btn:hover:not(:disabled) { background: var(--border); }
+  .page-btn:disabled { opacity: 0.3; cursor: default; }
+
+  .page-info { padding: 0 4px; }
+
+  /* ── TABLE ── */
+  .table-wrapper {
+    padding: 0 28px 28px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2px;
+    table-layout: fixed;
+  }
+
+  thead {
+    position: sticky;
+    top: 60px;
+    z-index: 50;
+  }
+
+  th {
+    background: var(--surface);
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s;
+  }
+
+  th:hover { color: var(--text); }
+  th.sort-asc::after { content: ' ↑'; color: var(--accent); }
+  th.sort-desc::after { content: ' ↓'; color: var(--accent); }
+
+  th:nth-child(1) { width: 100px; }
+  th:nth-child(2) { width: auto; }
+  th:nth-child(3) { width: 120px; }
+  th:nth-child(4) { width: 100px; }
+  th:nth-child(5) { width: 100px; }
+  th:nth-child(6) { width: 140px; }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  tr:hover td { background: var(--row-hover); }
+
+  .td-code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+
+  .td-desc {
+    color: var(--text);
+  }
+
+  .desc-content {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .desc-content.expanded {
+    -webkit-line-clamp: unset;
+  }
+
+  .td-unit {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .td-rate {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--green);
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .td-vol {
+    white-space: nowrap;
+  }
+
+  .vol-badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  .vol-1 { background: #1a2d4a; color: var(--accent2); border: 1px solid #2a4070; }
+  .vol-2 { background: #2a1f3d; color: #b48bff; border: 1px solid #3d2d5f; }
+  :root[data-theme="light"] .vol-1 { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  :root[data-theme="light"] .vol-2 { background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+  .cat-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--badge-bg);
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 130px;
+  }
+
+  /* Highlight search term */
+  mark {
+    background: rgba(240,180,41,0.25);
+    color: var(--accent);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  /* Empty state */
+  .empty-state {
+    padding: 80px 28px;
+    text-align: center;
+    color: var(--text-dim);
+  }
+  .empty-state svg { opacity: 0.3; margin-bottom: 16px; }
+  .empty-state p { font-size: 15px; margin-bottom: 6px; color: var(--text); }
+  .empty-state small { font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+
+  /* Loading */
+  .loading {
+    padding: 80px 28px;
+    text-align: center;
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 768px) {
+    header, .controls, .result-bar, .table-wrapper { padding-left: 16px; padding-right: 16px; }
+    .header-title { font-size: 13px; }
+    th:nth-child(6), td:nth-child(6) { display: none; }
+  }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 </head>
-
 <body>
 
-<div class="header">📊 DSR CSV Viewer</div>
+<header>
+  <div class="header-left">
+    <div class="logo-badge">CPWD</div>
+    <div>
+      <div class="header-title">Delhi Schedule of Rates 2023</div>
+      <div class="header-sub">Vol 1 (Basic Rates) + Vol 2 (Composite Items)</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <button id="theme-toggle" class="btn-reset" style="padding: 4px 8px; border-radius: 4px;" title="Toggle Theme">🌓</button>
+    <div class="stat-chip" id="total-chip">Loading…</div>
+  </div>
+</header>
 
 <div class="controls">
-  <input type="text" id="searchInput" placeholder="Search..." oninput="applyFilters()">
-  <select id="chapterFilter" onchange="applyFilters()">
-    <option value="">All Chapters</option>
+  <div class="search-wrap">
+    <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+    </svg>
+    <input type="text" id="search" placeholder="Search description or code…" autocomplete="off" spellcheck="false">
+  </div>
+
+  <select id="filter-vol">
+    <option value="">All Volumes</option>
+    <option value="Vol 1">Vol 1 — Basic Rates</option>
+    <option value="Vol 2">Vol 2 — Composite Items</option>
   </select>
+
+  <select id="filter-cat">
+    <option value="">All Categories</option>
+  </select>
+
+  <select id="filter-unit">
+    <option value="">All Units</option>
+  </select>
+
+  <select id="page-size">
+    <option value="50">50 / page</option>
+    <option value="100" selected>100 / page</option>
+    <option value="250">250 / page</option>
+    <option value="500">500 / page</option>
+  </select>
+
+  <button class="btn-reset" id="btn-reset">✕ Reset</button>
 </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>S.No</th>
-      <th>Code</th>
-      <th>Description</th>
-      <th>Unit</th>
-      <th>Rate</th>
-      <th>Chapter</th>
-    </tr>
-  </thead>
-  <tbody id="tableBody"></tbody>
-</table>
+<div class="result-bar">
+  <div class="result-count" id="result-count">—</div>
+  <div class="pagination">
+    <button class="page-btn" id="btn-prev">‹ Prev</button>
+    <span class="page-info" id="page-info"></span>
+    <button class="page-btn" id="btn-next">Next ›</button>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <div class="loading" id="loading-msg">Loading DSR data…</div>
+  <table id="rate-table" style="display:none">
+    <thead>
+      <tr>
+        <th data-col="code">Code No.</th>
+        <th data-col="description">Description of Item</th>
+        <th data-col="unit">Unit of Rate</th>
+        <th data-col="rate">Rate (₹)</th>
+        <th data-col="volume">Volume</th>
+        <th data-col="category">Category</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+  </table>
+  <div class="empty-state" id="empty-state" style="display:none">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+    </svg>
+    <p>No items found</p>
+    <small>Try adjusting your search or filters</small>
+  </div>
+</div>
 
 <script>
-// GLOBAL STATE
-let DSR_DATA = [];
-let filtered = [];
+  let ALL_ITEMS = [];
 
-// LOAD CSV USING PAPAPARSE
-function loadCSV() {
-  Papa.parse('dsr_vol1_parsed.csv', {
-    download: true,
-    header: true,
-    skipEmptyLines: true,
-    complete: function(results) {
+// ── STATE ──
+let filtered = [...ALL_ITEMS];
+let currentPage = 1;
+let pageSize = 100;
+let sortCol = null;
+let sortDir = 1; // 1 = asc, -1 = desc
 
-      DSR_DATA = results.data.map(row => ({
-        vol: row.vol || '1',
-        ch: row.ch || row.chapter,
-        code: row.code,
-        desc: row.description || row.desc,
-        unit: row.unit,
-        rate: parseFloat(row.rate) || 0,
-        uor: row.uor || ''
-      }));
+// ── DOM REFS ──
+const searchEl   = document.getElementById('search');
+const filterVol  = document.getElementById('filter-vol');
+const filterCat  = document.getElementById('filter-cat');
+const filterUnit = document.getElementById('filter-unit');
+const pageSizeEl = document.getElementById('page-size');
+const btnReset   = document.getElementById('btn-reset');
+const btnPrev    = document.getElementById('btn-prev');
+const btnNext    = document.getElementById('btn-next');
+const pageInfo   = document.getElementById('page-info');
+const resultCount= document.getElementById('result-count');
+const tableBody  = document.getElementById('table-body');
+const table      = document.getElementById('rate-table');
+const emptyState = document.getElementById('empty-state');
+const loadingMsg = document.getElementById('loading-msg');
+const totalChip  = document.getElementById('total-chip');
+const headers    = document.querySelectorAll('th[data-col]');
+const themeToggle = document.getElementById('theme-toggle');
 
-      populateChapters();
-      applyFilters();
-    }
+// ── THEME TOGGLE ──
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', current === 'light' ? 'dark' : 'light');
+});
+
+// ── POPULATE FILTER DROPDOWNS ──
+function populateFilters() {
+  const cats  = [...new Set(ALL_ITEMS.map(x => x.category))].sort();
+  const units = [...new Set(ALL_ITEMS.map(x => x.unit))].sort();
+
+  cats.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c; o.textContent = c;
+    filterCat.appendChild(o);
   });
+
+  units.forEach(u => {
+    const o = document.createElement('option');
+    o.value = u; o.textContent = u;
+    filterUnit.appendChild(o);
+  });
+
+  totalChip.innerHTML = `<span>${ALL_ITEMS.length.toLocaleString()}</span> items`;
 }
 
-// POPULATE CHAPTER FILTER
-function populateChapters() {
-  const sel = document.getElementById('chapterFilter');
-  const chapters = [...new Set(DSR_DATA.map(d => d.ch))];
-
-  chapters.forEach(ch => {
-    if (!ch) return;
-    const opt = document.createElement('option');
-    opt.value = ch;
-    opt.textContent = ch;
-    sel.appendChild(opt);
-  });
+// ── HIGHLIGHT MATCH ──
+function highlight(text, query) {
+  if (!query) return escHtml(text);
+  const esc = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return escHtml(text).replace(new RegExp(esc, 'gi'),
+    m => `<mark>${m}</mark>`);
 }
 
-// FILTER + SEARCH
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── APPLY FILTERS ──
 function applyFilters() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  const ch = document.getElementById('chapterFilter').value;
+  const q    = searchEl.value.trim().toLowerCase();
+  const vol  = filterVol.value;
+  const cat  = filterCat.value;
+  const unit = filterUnit.value;
 
-  filtered = DSR_DATA.filter(item => {
-    const qMatch =
-      !q ||
-      item.code?.toLowerCase().includes(q) ||
-      item.desc?.toLowerCase().includes(q);
-
-    const chMatch = !ch || item.ch === ch;
-
-    return qMatch && chMatch;
+  filtered = ALL_ITEMS.filter(item => {
+    if (vol  && item.volume   !== vol)  return false;
+    if (cat  && item.category !== cat)  return false;
+    if (unit && item.unit     !== unit) return false;
+    if (q) {
+      const hay = (item.description + ' ' + item.code).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
   });
 
-  renderTable();
+  if (sortCol) {
+    filtered.sort((a, b) => {
+      let va = a[sortCol], vb = b[sortCol];
+      if (sortCol === 'rate') return (va - vb) * sortDir;
+      return String(va).localeCompare(String(vb)) * sortDir;
+    });
+  }
+
+  currentPage = 1;
+  render();
 }
 
-// RENDER TABLE
-function renderTable() {
-  const tbody = document.getElementById('tableBody');
+// ── RENDER ──
+function render() {
+  const total = filtered.length;
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  currentPage = Math.min(currentPage, pages);
 
-  tbody.innerHTML = filtered.map((item, i) => `
-    <tr>
-      <td>${i + 1}</td>
-      <td>${item.code}</td>
-      <td>${item.desc}</td>
-      <td>${item.unit}</td>
-      <td>₹ ${item.rate.toFixed(2)}</td>
-      <td>${item.ch}</td>
-    </tr>
-  `).join('');
+  const start = (currentPage - 1) * pageSize;
+  const end   = Math.min(start + pageSize, total);
+  const slice = filtered.slice(start, end);
+
+  const q = searchEl.value.trim().toLowerCase();
+
+  if (total === 0) {
+    table.style.display = 'none';
+    emptyState.style.display = 'block';
+    resultCount.innerHTML = 'No items match';
+  } else {
+    emptyState.style.display = 'none';
+    table.style.display = 'table';
+
+    const rows = slice.map(item => {
+      const volClass = item.volume === 'Vol 1' ? 'vol-1' : 'vol-2';
+      const rateStr  = '₹ ' + item.rate.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      return `<tr>
+        <td class="td-code">${highlight(item.code, q)}</td>
+        <td class="td-desc"><div class="desc-content" onclick="this.classList.toggle('expanded')" title="Click to expand/collapse">${highlight(item.description, q)}</div></td>
+        <td class="td-unit">${escHtml(item.unit)}</td>
+        <td class="td-rate">${rateStr}</td>
+        <td class="td-vol"><span class="vol-badge ${volClass}">${escHtml(item.volume)}</span></td>
+        <td><span class="cat-badge" title="${escHtml(item.category)}">${escHtml(item.category)}</span></td>
+      </tr>`;
+    }).join('');
+
+    tableBody.innerHTML = rows;
+
+    resultCount.innerHTML = `Showing <em>${start + 1}–${end}</em> of <em>${total.toLocaleString()}</em> items`;
+    pageInfo.textContent = `Page ${currentPage} / ${pages}`;
+    btnPrev.disabled = currentPage <= 1;
+    btnNext.disabled = currentPage >= pages;
+  }
 }
 
-// INIT
-loadCSV();
+// ── SORT ──
+headers.forEach(th => {
+  th.addEventListener('click', () => {
+    const col = th.dataset.col;
+    if (sortCol === col) {
+      sortDir *= -1;
+    } else {
+      sortCol = col;
+      sortDir = 1;
+    }
+    headers.forEach(h => h.classList.remove('sort-asc','sort-desc'));
+    th.classList.add(sortDir === 1 ? 'sort-asc' : 'sort-desc');
+    applyFilters();
+  });
+});
+
+// ── EVENTS ──
+let debounceTimer;
+searchEl.addEventListener('input', () => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(applyFilters, 220);
+});
+
+filterVol.addEventListener('change', applyFilters);
+filterCat.addEventListener('change', applyFilters);
+filterUnit.addEventListener('change', applyFilters);
+
+pageSizeEl.addEventListener('change', () => {
+  pageSize = parseInt(pageSizeEl.value);
+  applyFilters();
+});
+
+btnReset.addEventListener('click', () => {
+  searchEl.value = '';
+  filterVol.value = '';
+  filterCat.value = '';
+  filterUnit.value = '';
+  pageSizeEl.value = '100';
+  pageSize = 100;
+  sortCol = null;
+  sortDir = 1;
+  headers.forEach(h => h.classList.remove('sort-asc','sort-desc'));
+  applyFilters();
+});
+
+btnPrev.addEventListener('click', () => { currentPage--; render(); window.scrollTo(0,0); });
+btnNext.addEventListener('click', () => { currentPage++; render(); window.scrollTo(0,0); });
+
+// ── LOAD CSV INIT ──
+const csvPath = `ocr_output/dsr_combined_ocr_parsed.csv?v=${Date.now()}`;
+Papa.parse(csvPath, {
+  download: true,
+  header: true,
+  skipEmptyLines: true,
+  complete: function(results) {
+    ALL_ITEMS = results.data.map((row, index) => ({
+      sno: index + 1,
+      code: row.item_code || '',
+      description: row.description || '',
+      unit: row.unit || row.unit_of_rate || '',
+      uor: row.unit_of_rate || '',
+      rate: parseFloat(String(row.rate_rs || '').replace(/,/g, '')) || 0,
+      category: row.chapter || '',
+      volume: row.volume || 'Vol 1'
+    })).filter(row => row.code && row.description);
+
+    loadingMsg.style.display = 'none';
+    table.style.display = '';
+    populateFilters();
+    applyFilters();
+  }
+});
 </script>
-
 </body>
 </html>
+
+
